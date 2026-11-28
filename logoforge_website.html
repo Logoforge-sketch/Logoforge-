@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101225">
+<title>LogoForge — Logo Maker</title>
+<style>
+:root{--bg:#0c1020;--panel:#151b30;--panel2:#1b2340;--text:#f5f7ff;--muted:#aab3ce;--accent:#8b7cff;--accent2:#35d6c3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#25204c 0,#0c1020 42%);color:var(--text);font-family:Arial, sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 5%;border-bottom:1px solid #ffffff18;position:sticky;top:0;background:#0c1020eF;backdrop-filter:blur(12px);z-index:5}
+.brand{font-size:22px;font-weight:900;letter-spacing:.4px}.brand span{color:var(--accent2)}.badge{font-size:12px;color:#c9c3ff;border:1px solid #6e62cc;padding:7px 11px;border-radius:20px}
+main{max-width:1120px;margin:auto;padding:34px 18px 60px}.hero{text-align:center;margin:10px auto 30px}.hero h1{font-size:clamp(30px,6vw,48px);margin:0 0 10px}.hero h1 em{font-style:normal;color:var(--accent2)}.hero p{color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:360px 1fr;gap:18px}.card{background:#151b30eF;border:1px solid #ffffff18;border-radius:20px;padding:20px;box-shadow:0 15px 45px #0003}.card h2{font-size:18px;margin:0 0 16px}
+label{display:block;font-size:13px;color:#c4cbe0;margin:13px 0 7px}input,select,textarea{width:100%;padding:12px 13px;border:1px solid #39415e;background:#0e1427;color:white;border-radius:11px;font-size:15px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+textarea{resize:vertical;min-height:76px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:12px;padding:12px 15px;font-weight:800;cursor:pointer;font-size:14px}.primary{background:linear-gradient(110deg,var(--accent),#5b9cff);color:white}.secondary{background:#27304e;color:#f3f4ff;border:1px solid #414b70}.btn:active{transform:scale(.98)}.full{width:100%;margin-top:12px}.hint{font-size:12px;color:var(--muted);line-height:1.5}
+.preview{display:flex;flex-direction:column;min-height:470px}.previewtop{display:flex;justify-content:space-between;align-items:center;gap:10px}.stage{flex:1;min-height:330px;border-radius:16px;margin-top:15px;background-color:#f5f4f0;background-image:linear-gradient(45deg,#e8e7e2 25%,transparent 25%),linear-gradient(-45deg,#e8e7e2 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e8e7e2 75%),linear-gradient(-45deg,transparent 75%,#e8e7e2 75%);background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:20px}
+#logoCanvas{width:min(100%,560px);height:auto;max-height:390px;filter:drop-shadow(0 8px 18px #0002)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.actions .btn{flex:1;min-width:130px}.sectiontitle{margin:28px 0 12px;font-size:18px}.templates{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.template{background:var(--panel);border:1px solid #ffffff18;border-radius:13px;padding:13px 8px;text-align:center;cursor:pointer;color:#e8eaff}.template b{display:block;font-size:23px;margin-bottom:6px}.template small{color:var(--muted)}.template:hover{border-color:var(--accent)}
+footer{text-align:center;color:#8f99b8;font-size:12px;padding:20px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.preview{min-height:390px}.stage{min-height:280px}.templates{grid-template-columns:repeat(2,1fr)}header{padding:15px 18px}}
+</style>
+</head>
+<body>
+<header><div class="brand">LOGO<span>FORGE</span></div><div class="badge">FREE LOGO STUDIO</div></header>
+<main>
+<section class="hero"><h1>Make a logo that <em>stands out.</em></h1><p>Create a logo with the editor, or describe your idea to generate a design.</p></section>
+<div class="layout">
+<section class="card">
+<h2>✦ Create your logo</h2>
+<label>Brand / business name</label><input id="brandName" value="YOUR BRAND" maxlength="22" oninput="drawLogo()">
+<label>Tagline (optional)</label><input id="tagline" placeholder="Your slogan goes here" maxlength="34" oninput="drawLogo()">
+<label>Logo style</label><select id="style" onchange="drawLogo()"><option value="modern">Modern</option><option value="gaming">Gaming / Esports</option><option value="minimal">Minimal</option><option value="luxury">Luxury</option><option value="cloud">Cloud / Technology</option><option value="mascot">Mascot badge</option></select>
+<div class="row"><div><label>Icon</label><select id="icon" onchange="drawLogo()"><option value="✦">Star</option><option value="◈">Diamond</option><option value="☁">Cloud</option><option value="⚡">Lightning</option><option value="♛">Crown</option><option value="火">Flame</option><option value="◉">Circle</option><option value="✿">Flower</option></select></div><div><label>Color theme</label><select id="color" onchange="drawLogo()"><option value="#765cff">Purple</option><option value="#12a997">Teal</option><option value="#f39a36">Orange</option><option value="#e34d72">Pink</option><option value="#2878e8">Blue</option><option value="#d5a83b">Gold</option><option value="#222222">Black</option></select></div></div>
+<label>Background</label><select id="background" onchange="drawLogo()"><option value="#ffffff">White</option><option value="#101225">Dark navy</option><option value="#f5f0e7">Warm cream</option><option value="transparent">Transparent</option></select>
+<button class="btn primary full" onclick="drawLogo()">Update logo preview</button>
+<div class="sectiontitle">AI idea generator</div>
+<label>Describe the logo you want</label><textarea id="prompt" placeholder="Example: A bold blue gaming logo with a lightning symbol"></textarea>
+<button class="btn secondary full" onclick="generateIdea()">✧ Generate design idea</button>
+<p class="hint">This starter version creates designs locally in your browser. Real AI image generation can be connected later with an AI service and secure API backend.</p>
+</section>
+<section class="card preview">
+<div class="previewtop"><h2>Live preview</h2><span class="badge">YOUR DESIGN</span></div>
+<div class="stage" id="stage"><svg id="logoCanvas" viewBox="0 0 600 360" role="img" aria-label="Logo preview"></svg></div>
+<div class="actions"><button class="btn primary" onclick="downloadLogo()">⬇ Download PNG</button><button class="btn secondary" onclick="downloadSVG()">Download SVG</button><button class="btn secondary" onclick="randomize()">Surprise me</button></div>
+<p class="hint">PNG is best for sharing. SVG stays sharp at any size.</p>
+</section>
+</div>
+<div class="sectiontitle">Quick styles</div>
+<div class="templates">
+<div class="template" onclick="preset('gaming')"><b>⚡</b><small>Gaming</small></div>
+<div class="template" onclick="preset('cloud')"><b>☁</b><small>Technology</small></div>
+<div class="template" onclick="preset('luxury')"><b>♛</b><small>Luxury</small></div>
+<div class="template" onclick="preset('minimal')"><b>◈</b><small>Minimal</small></div>
+</div>
+</main>
+<footer>LogoForge • A free logo-making starter website</footer>
+<script>
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function drawLogo(){
+ const name=esc($('brandName').value.trim()||'YOUR BRAND'),tag=esc($('tagline').value.trim()),style=$('style').value,icon=esc($('icon').value),color=$('color').value,bg=$('background').value;
+ $('stage').style.background=bg==='transparent'?'#e8e8e8':bg;
+ let font=style==='luxury'?'Georgia,serif':style==='gaming'?'Impact,Arial,sans-serif':'Arial,sans-serif';
+ let weight=style==='minimal'?'500':'900',letter=style==='luxury'?'5':'2';
+ let shape='';
+ if(style==='gaming') shape=`<path d="M300 55 L470 105 L445 245 L300 305 L155 245 L130 105 Z" fill="none" stroke="${color}" stroke-width="12"/><path d="M300 72 L450 115 L430 230 L300 285 L170 230 L150 115 Z" fill="none" stroke="${color}" opacity=".35" stroke-width="4"/>`;
+ else if(style==='mascot') shape=`<circle cx="300" cy="165" r="120" fill="none" stroke="${color}" stroke-width="13"/><circle cx="300" cy="165" r="105" fill="none" stroke="${color}" opacity=".4" stroke-width="3"/>`;
+ else if(style==='luxury') shape=`<path d="M110 90 H490 M110 270 H490" stroke="${color}" stroke-width="3"/><path d="M300 42 L318 75 L356 80 L328 108 L334 146 L300 128 L266 146 L272 108 L244 80 L282 75 Z" fill="${color}"/>`;
+ else if(style==='cloud') shape=`<path d="M180 180 C125 180 125 105 190 100 C215 35 315 35 340 100 C420 75 475 150 420 195" fill="none" stroke="${color}" stroke-width="12" stroke-linecap="round"/>`;
+ else shape=`<circle cx="300" cy="145" r="95" fill="${color}" opacity=".10"/><circle cx="300" cy="145" r="78" fill="none" stroke="${color}" stroke-width="5"/>`;
+ const iconY=style==='cloud'?150:155;
+ const titleY=style==='gaming'?225:style==='cloud'?260:250;
+ $('logoCanvas').innerHTML=`<rect width="600" height="360" fill="${bg==='transparent'?'none':bg}"/>${shape}<text x="300" y="${iconY}" text-anchor="middle" dominant-baseline="middle" font-size="${style==='gaming'?78:88}" fill="${color}" font-family="Arial">${icon}</text><text x="300" y="${titleY}" text-anchor="middle" font-size="${name.length>15? thirty():name.length>10? thirtySix():44}" font-family="${font}" font-weight="${weight}" letter-spacing="${letter}" fill="${bg==='#101225'?'#ffffff':'#20243a'}">${name}</text>${tag?`<text x="300" y="${titleY+35}" text-anchor="middle" font-size="16" letter-spacing="3" fill="${bg==='#101225'?'#cbd0e5':'#69708a'}" font-family="Arial">${tag}</text>`:''}`;
+}
+function thirty(){return 28} function thirtySix(){return 36}
+function preset(s){$('style').value=s; if(s==='gaming'){$('icon').value='⚡';$('color').value='#2878e8'}if(s==='cloud'){$('icon').value='☁';$('color').value='#12a997'}if(s==='luxury'){$('icon').value='♛';$('color').value='#d5a83b'}if(s==='minimal'){$('icon').value='◈';$('color').value='#765cff'}drawLogo()}
+function generateIdea(){
+ const p=$('prompt').value.toLowerCase(); if(!p.trim()){alert('Please describe your logo idea first.');return}
+ if(p.includes('game')||p.includes('esport'))preset('gaming');else if(p.includes('cloud')||p.includes('tech'))preset('cloud');else if(p.includes('luxury')||p.includes('gold'))preset('luxury');else if(p.includes('simple')||p.includes('minimal'))preset('minimal');else preset('modern');
+ if(p.includes('orange'))$('color').value='#f39a36';else if(p.includes('pink'))$('color').value='#e34d72';else if(p.includes('blue'))$('color').value='#2878e8';else if(p.includes('green'))$('color').value='#12a997';
+ drawLogo();
+}
+function svgData(){let svg=$('logoCanvas').cloneNode(true);svg.setAttribute('xmlns','http://www.w3.org/2000/svg');return new XMLSerializer().serializeToString(svg)}
+function downloadSVG(){let blob=new Blob([svgData()],{type:'image/svg+xml'});save(blob,'logoforge-logo.svg')}
+function downloadLogo(){let blob=new Blob([svgData()],{type:'image/svg+xml'}),url=URL.createObjectURL(blob),img=new Image();img.onload=()=>{let c=document.createElement('canvas');c.width=1200;c.height=720;let x=c.getContext('2d');let bg=$('background').value;if(bg!=='transparent'){x.fillStyle=bg;x.fillRect(0,0,1200,720)}x.drawImage(img,0,0,1200,720);c.toBlob(b=>save(b,'logoforge-logo.png'),'image/png');URL.revokeObjectURL(url)};img.src=url}
+function save(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function randomize(){let styles=['modern','gaming','minimal','luxury','cloud','mascot'],icons=['✦','◈','☁','⚡','♛','火','◉','✿'],colors=['#765cff','#12a997','#f39a36','#e34d72','#2878e8','#d5a83b'];$('style').value=styles[Math.floor(Math.random()*styles.length)];$('icon').value=icons[Math.floor(Math.random()*icons.length)];$('color').value=colors[Math.floor(Math.random()*colors.length)];drawLogo()}
+drawLogo();
+</script>
+</body></html>
